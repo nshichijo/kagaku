@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>化学基礎 直前マスターガイド|第2章・第3章</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --paper:#f7f6f2; --card:#ffffff; --ink:#26242e; --ink-soft:#5c5966; --line:#e2dfd8;
+  --ch2:#2f5d8a; --ch2-bg:#eef3f8;
+  --ch3:#a8283e; --ch3-bg:#f9eef0;
+  --gold:#8a6a1f; --gold-bg:#f6f0dd; --ok:#2e7d4f;
+  --alk:#cfe0f4; --alke:#e0eaf7; --tra:#e9e7e2; --hal:#fbe0cd; --nob:#d9eeda;
+  --eneg:#b3541e;
+  --shadow:0 1px 3px rgba(38,36,46,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#1c1b21; --card:#26252c; --ink:#e8e6ee; --ink-soft:#a5a2b0; --line:#3a3842;
+    --ch2:#7fb0dc; --ch2-bg:#243240;
+    --ch3:#e08a9a; --ch3-bg:#3a262c;
+    --gold:#d4b25e; --gold-bg:#37301f; --ok:#6fbf90;
+    --alk:#2c3f58; --alke:#253449; --tra:#35333c; --hal:#4a3527; --nob:#26402c;
+    --eneg:#e09a6a;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#f7f6f2; --card:#ffffff; --ink:#26242e; --ink-soft:#5c5966; --line:#e2dfd8;
+  --ch2:#2f5d8a; --ch2-bg:#eef3f8; --ch3:#a8283e; --ch3-bg:#f9eef0;
+  --gold:#8a6a1f; --gold-bg:#f6f0dd; --ok:#2e7d4f;
+  --alk:#cfe0f4; --alke:#e0eaf7; --tra:#e9e7e2; --hal:#fbe0cd; --nob:#d9eeda;
+  --eneg:#b3541e; --shadow:0 1px 3px rgba(38,36,46,.08);
+}
+:root[data-theme="dark"]{
+  --paper:#1c1b21; --card:#26252c; --ink:#e8e6ee; --ink-soft:#a5a2b0; --line:#3a3842;
+  --ch2:#7fb0dc; --ch2-bg:#243240; --ch3:#e08a9a; --ch3-bg:#3a262c;
+  --gold:#d4b25e; --gold-bg:#37301f; --ok:#6fbf90;
+  --alk:#2c3f58; --alke:#253449; --tra:#35333c; --hal:#4a3527; --nob:#26402c;
+  --eneg:#e09a6a; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
+  line-height:1.8; font-size:15.5px}
+main{max-width:800px; margin:0 auto; padding:32px 18px 80px}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho",serif; text-wrap:balance; line-height:1.4}
+h1{font-size:1.65rem; margin:.3em 0 .2em}
+h2{font-size:1.28rem; margin:0}
+h3{font-size:1.05rem; margin:1.5em 0 .5em}
+p{margin:.5em 0}
+ul{margin:.4em 0; padding-left:22px}
+li{margin:3px 0}
+.eyebrow{font-size:.72rem; letter-spacing:.18em; color:var(--ink-soft)}
+header.top{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:26px}
+.meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.tag{font-size:.78rem; padding:2px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card)}
+.tag.c2{color:var(--ch2); border-color:var(--ch2)}
+.tag.c3{color:var(--ch3); border-color:var(--ch3)}
+.tag.due{color:var(--ch3); font-weight:600; border-color:var(--ch3)}
+nav.toc{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 34px}
+nav.toc a{font-size:.82rem; color:var(--ink); text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:4px 10px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--ink)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ch2); outline-offset:2px}
+section{margin-bottom:50px}
+.sec-head{display:flex; align-items:baseline; gap:12px; border-left:5px solid var(--ink); padding-left:12px; margin-bottom:14px; flex-wrap:wrap}
+.sec-head.c2{border-color:var(--ch2)} .sec-head.c2 h2{color:var(--ch2)}
+.sec-head.c3{border-color:var(--ch3)} .sec-head.c3 h2{color:var(--ch3)}
+.sec-head.gold{border-color:var(--gold)} .sec-head.gold h2{color:var(--gold)}
+.sec-head .pages{font-size:.78rem; color:var(--ink-soft)}
+/* プラン */
+.plan{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px}
+.day{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 14px 10px; box-shadow:var(--shadow)}
+.day .d-label{font-weight:700; font-size:.95rem; display:flex; justify-content:space-between; align-items:baseline}
+.day .d-label small{font-weight:400; color:var(--ink-soft); font-size:.72rem}
+.day ul{list-style:none; margin:8px 0 0; padding:0}
+.day li{margin:6px 0}
+.day label{display:flex; gap:8px; align-items:flex-start; font-size:.83rem; line-height:1.55; cursor:pointer}
+.day input[type=checkbox]{margin-top:4px; accent-color:var(--ok); flex:none}
+.day input:checked + span{color:var(--ink-soft); text-decoration:line-through}
+/* カード・図 */
+.block{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:4px 18px 16px; margin:14px 0; box-shadow:var(--shadow)}
+.block.c2{border-top:3px solid var(--ch2)}
+.block.c3{border-top:3px solid var(--ch3)}
+.kw{font-weight:700}
+.c2t{color:var(--ch2)} .c3t{color:var(--ch3)}
+.formula{font-family:Georgia,"Times New Roman",serif}
+sub,sup{line-height:0}
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto}
+figcaption{font-size:.78rem; color:var(--ink-soft); margin-top:4px}
+.figrow{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+.figrow figure{flex:1 1 150px; margin:6px 0}
+svg text{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif}
+table{border-collapse:collapse; width:100%; font-size:.85rem; margin:10px 0; font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line); padding:5px 9px; text-align:left; vertical-align:top}
+th{background:var(--paper); font-weight:600; white-space:nowrap}
+.twrap{overflow-x:auto}
+td.center,th.center{text-align:center}
+.point{background:var(--gold-bg); border-left:4px solid var(--gold); border-radius:0 8px 8px 0; padding:10px 14px; margin:12px 0; font-size:.9rem}
+.point .p-label{font-weight:700; color:var(--gold); font-size:.78rem; letter-spacing:.1em; display:block}
+.eg{border-radius:8px; padding:9px 14px; margin:10px 0; font-size:.88rem; line-height:1.75}
+.eg .eg-label{display:block; font-weight:700; font-size:.76rem; letter-spacing:.08em}
+.block.c2 .eg{background:var(--ch2-bg)} .block.c2 .eg .eg-label{color:var(--ch2)}
+.block.c3 .eg{background:var(--ch3-bg)} .block.c3 .eg .eg-label{color:var(--ch3)}
+/* ミニ周期表 */
+.ptwrap{overflow-x:auto; margin:12px 0}
+.ptable{display:grid; grid-template-columns:repeat(18,minmax(23px,1fr)); gap:2px; min-width:470px}
+.pt{font-size:.6rem; text-align:center; border-radius:3px; padding:4px 0; background:var(--paper); border:1px solid var(--line); line-height:1.2}
+.pt.alk{background:var(--alk)} .pt.alke{background:var(--alke)} .pt.tra{background:var(--tra)}
+.pt.hal{background:var(--hal)} .pt.nob{background:var(--nob)}
+.legend{display:flex; flex-wrap:wrap; gap:10px; font-size:.75rem; margin-top:8px; justify-content:center}
+.legend span{display:inline-flex; align-items:center; gap:4px}
+.legend i{width:12px; height:12px; border-radius:3px; border:1px solid var(--line); display:inline-block}
+/* 分子の形カード */
+.shape-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:12px 0}
+.shape{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 6px 6px; text-align:center}
+.shape .s-name{font-size:.82rem; font-weight:700; margin-top:2px}
+.shape .s-pol{font-size:.75rem}
+.pol-y{color:var(--ch3); font-weight:700} .pol-n{color:var(--ink-soft)}
+/* ひっかけ */
+.trap{list-style:none; padding:0; margin:0}
+.trap li{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px 10px 42px; margin:8px 0; position:relative; font-size:.9rem}
+.trap li::before{content:"✕"; position:absolute; left:14px; top:10px; color:var(--ch3); font-weight:700}
+.trap .fix{color:var(--ok); font-weight:600}
+/* 小テスト */
+.test{border:2px solid var(--line); border-radius:12px; padding:14px 16px 16px; margin:18px 0; background:var(--card)}
+.test.c2{border-color:var(--ch2)} .test.c3{border-color:var(--ch3)}
+.test .t-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+.test .t-badge{font-size:.75rem; font-weight:700; color:#fff; border-radius:6px; padding:3px 10px; letter-spacing:.08em}
+.test.c2 .t-badge{background:var(--ch2)} .test.c3 .t-badge{background:var(--ch3)}
+.test .t-title{font-weight:700}
+.quiz-controls{display:flex; gap:8px; margin-left:auto}
+.quiz-controls button{font:inherit; font-size:.76rem; padding:4px 12px; border-radius:6px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer}
+.quiz-controls button:hover{border-color:var(--ink)}
+details.q{background:var(--paper); border:1px solid var(--line); border-radius:8px; margin:7px 0; overflow:hidden}
+details.q summary{cursor:pointer; padding:9px 13px; font-size:.9rem; list-style:none; display:flex; gap:10px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"Q" counter(qnum); counter-increment:qnum; font-weight:700; flex:none; min-width:2em}
+.test.c2 details.q summary::before{color:var(--ch2)}
+.test.c3 details.q summary::before{color:var(--ch3)}
+.test{counter-reset:qnum}
+details.q .a{padding:9px 14px 11px 40px; border-top:1px dashed var(--line); font-size:.9rem; background:var(--card)}
+details.q .a::before{content:"A. "; font-weight:700; color:var(--ok)}
+.final{background:var(--card); border:2px solid var(--ink); border-radius:10px; padding:16px 20px}
+.final ul{margin:6px 0 0; padding-left:22px}
+.final li{margin:4px 0; font-size:.92rem}
+footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:center}
+@media (prefers-reduced-motion: no-preference){
+  details.q .a{animation:fade .18s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div class="eyebrow">化学基礎|試験範囲 p.17–43</div>
+  <h1>月曜までに仕上げる<br>化学基礎マスターガイド</h1>
+  <div class="meta">
+    <span class="tag c2">第2章 物質の構成粒子</span>
+    <span class="tag c3">第3章 粒子の結合</span>
+    <span class="tag due">試験:7/6(月)</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#plan">3日間プラン</a>
+  <a href="#ch2">第2章</a>
+  <a href="#test2">第2章 小テスト</a>
+  <a href="#ch3">第3章</a>
+  <a href="#test3">第3章 小テスト</a>
+  <a href="#trap">ひっかけ注意</a>
+  <a href="#final">最終確認</a>
+</nav>
+
+<!-- ═══ プラン ═══ -->
+<section id="plan">
+  <div class="sec-head"><h2>3日間プラン</h2><span class="pages">チェックは自動保存</span></div>
+  <div class="plan">
+    <div class="day"><div class="d-label">金<small>第2章</small></div><ul>
+      <li><label><input type="checkbox" data-k="f1"><span>第2章のまとめを読む</span></label></li>
+      <li><label><input type="checkbox" data-k="f2"><span>第2章 小テスト全問◎に</span></label></li>
+      <li><label><input type="checkbox" data-k="f3"><span>問題集 基本問題18〜33</span></label></li>
+    </ul></div>
+    <div class="day"><div class="d-label">土<small>第3章前半</small></div><ul>
+      <li><label><input type="checkbox" data-k="s1"><span>イオン結合〜配位結合まで読む</span></label></li>
+      <li><label><input type="checkbox" data-k="s2"><span>電子式5つを白紙に書く練習</span></label></li>
+      <li><label><input type="checkbox" data-k="s3"><span>問題集 基本問題43〜54</span></label></li>
+    </ul></div>
+    <div class="day"><div class="d-label">日<small>第3章後半+応用</small></div><ul>
+      <li><label><input type="checkbox" data-k="u1"><span>極性〜結晶まで読む+小テスト</span></label></li>
+      <li><label><input type="checkbox" data-k="u2"><span>問題集 基本問題55〜69</span></label></li>
+      <li><label><input type="checkbox" data-k="u3"><span>応用問題70〜76+間違い直し</span></label></li>
+    </ul></div>
+    <div class="day"><div class="d-label">月<small>当日の朝</small></div><ul>
+      <li><label><input type="checkbox" data-k="m1"><span>小テスト2つを全問</span></label></li>
+      <li><label><input type="checkbox" data-k="m2"><span>ひっかけ注意を見直す</span></label></li>
+      <li><label><input type="checkbox" data-k="m3"><span>結晶の表を白紙に再現</span></label></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ═══ 第2章 ═══ -->
+<section id="ch2">
+  <div class="sec-head c2"><h2>第2章 物質の構成粒子</h2><span class="pages">p.17–27|読んだらすぐ下の小テストへ</span></div>
+
+  <div class="block c2">
+    <h3>1. 原子のつくり</h3>
+    <figure>
+      <svg viewBox="0 0 620 210" role="img" aria-label="原子の構造とヘリウムの記号表記">
+        <!-- 左:Li原子モデル -->
+        <circle cx="130" cy="105" r="42" fill="none" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <circle cx="130" cy="105" r="76" fill="none" stroke="var(--ink-soft)" stroke-width="1.2"/>
+        <!-- 原子核 -->
+        <circle cx="121" cy="98" r="8" fill="var(--ch3)"/><text x="121" y="102" font-size="10" fill="#fff" text-anchor="middle">+</text>
+        <circle cx="139" cy="98" r="8" fill="var(--ch3)"/><text x="139" y="102" font-size="10" fill="#fff" text-anchor="middle">+</text>
+        <circle cx="130" cy="113" r="8" fill="var(--ch3)"/><text x="130" y="117" font-size="10" fill="#fff" text-anchor="middle">+</text>
+        <circle cx="113" cy="111" r="8" fill="var(--ink-soft)"/>
+        <circle cx="147" cy="111" r="8" fill="var(--ink-soft)"/>
+        <circle cx="130" cy="85" r="8" fill="var(--ink-soft)"/>
+        <circle cx="121" cy="126" r="8" fill="var(--ink-soft)"/>
+        <!-- 電子 -->
+        <circle cx="130" cy="63" r="6" fill="var(--ch2)"/><text x="130" y="67" font-size="9" fill="#fff" text-anchor="middle">−</text>
+        <circle cx="130" cy="147" r="6" fill="var(--ch2)"/><text x="130" y="151" font-size="9" fill="#fff" text-anchor="middle">−</text>
+        <circle cx="130" cy="29" r="6" fill="var(--ch2)"/><text x="130" y="33" font-size="9" fill="#fff" text-anchor="middle">−</text>
+        <text x="130" y="200" font-size="13" text-anchor="middle" fill="var(--ink)">リチウム Li(陽子3・中性子4・電子3)</text>
+        <text x="200" y="170" font-size="11" fill="var(--ink-soft)">L殻(価電子1)</text>
+        <line x1="198" y1="165" x2="170" y2="150" stroke="var(--ink-soft)" stroke-width="1"/>
+        <text x="180" y="105" font-size="11" fill="var(--ink-soft)">K殻</text>
+        <!-- 右:記号の読み方 -->
+        <text x="475" y="130" font-size="70" font-family="Georgia,serif" fill="var(--ink)">Li</text>
+        <text x="465" y="84" font-size="30" text-anchor="end" fill="var(--ch3)">7</text>
+        <text x="465" y="142" font-size="30" text-anchor="end" fill="var(--ch2)">3</text>
+        <text x="475" y="32" font-size="13" text-anchor="middle" fill="var(--ch3)" font-weight="bold">質量数=陽子+中性子</text>
+        <line x1="452" y1="40" x2="450" y2="58" stroke="var(--ch3)" stroke-width="1.5"/>
+        <text x="475" y="188" font-size="13" text-anchor="middle" fill="var(--ch2)" font-weight="bold">原子番号=陽子数=電子数</text>
+        <line x1="452" y1="176" x2="450" y2="150" stroke="var(--ch2)" stroke-width="1.5"/>
+      </svg>
+    </figure>
+    <ul>
+      <li>陽子(+1)・中性子(0)は原子核に。電子(−1)の質量は陽子の<span class="kw">約1/1840</span></li>
+      <li><span class="kw c2t">同位体</span>=陽子は同じ・<span class="kw">中性子だけ違う</span>兄弟原子(例:¹H と ²H)。化学的性質はほぼ同じ</li>
+    </ul>
+    <div class="eg"><span class="eg-label">たとえると</span>陽子の数は元素の「マイナンバー」。1個でも変わったら別人(別の元素)になる。同位体は<b>体重(中性子)だけ違う兄弟</b>——顔も性格(化学的性質)もそっくり。</div>
+  </div>
+
+  <div class="block c2">
+    <h3>2. 半減期(放射性同位体)</h3>
+    <figure>
+      <svg viewBox="0 0 360 215" role="img" aria-label="半減期のグラフ">
+        <line x1="52" y1="20" x2="52" y2="175" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="52" y1="175" x2="335" y2="175" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="46" y="34" font-size="11" text-anchor="end" fill="var(--ink)">100%</text>
+        <text x="46" y="105" font-size="11" text-anchor="end" fill="var(--ink)">50%</text>
+        <text x="46" y="142" font-size="11" text-anchor="end" fill="var(--ink)">25%</text>
+        <path d="M52,30 C90,45 110,80 132,100 C160,127 180,132 212,138 C250,145 280,148 320,152" fill="none" stroke="var(--ch2)" stroke-width="2.5"/>
+        <line x1="52" y1="100" x2="132" y2="100" stroke="var(--ink-soft)" stroke-dasharray="4 3"/>
+        <line x1="132" y1="100" x2="132" y2="175" stroke="var(--ink-soft)" stroke-dasharray="4 3"/>
+        <line x1="52" y1="138" x2="212" y2="138" stroke="var(--ink-soft)" stroke-dasharray="4 3"/>
+        <line x1="212" y1="138" x2="212" y2="175" stroke="var(--ink-soft)" stroke-dasharray="4 3"/>
+        <text x="132" y="192" font-size="11" text-anchor="middle" fill="var(--ink)">5730年</text>
+        <text x="212" y="192" font-size="11" text-anchor="middle" fill="var(--ink)">11460年</text>
+        <text x="200" y="60" font-size="12" fill="var(--ink)">¹⁴C:半分になるごとに5730年</text>
+        <text x="196" y="210" font-size="11" text-anchor="middle" fill="var(--ink-soft)">時間 →</text>
+      </svg>
+    </figure>
+    <div class="eg"><span class="eg-label">たとえると</span>5730年ごとに中身が半分になる貯金箱。100円→50円→25円→12.5円…。問題で聞かれるのは「<b>何回半分にしたか</b>」だけ。</div>
+    <div class="point"><span class="p-label">計算はこれだけ</span>残り 1/8 =(1/2)³ → 半減期<span class="kw">3回分</span> → 5730×3=<span class="kw">17190年</span>。「1/2ⁿなら n回分」</div>
+  </div>
+
+  <div class="block c2">
+    <h3>3. 電子配置 — 内側から K→L→M</h3>
+    <figure>
+      <svg viewBox="0 0 560 230" role="img" aria-label="ナトリウム原子の電子配置">
+        <!-- Na -->
+        <circle cx="130" cy="115" r="30" fill="none" stroke="var(--ink-soft)"/>
+        <circle cx="130" cy="115" r="58" fill="none" stroke="var(--ink-soft)"/>
+        <circle cx="130" cy="115" r="88" fill="none" stroke="var(--ink-soft)"/>
+        <circle cx="130" cy="115" r="13" fill="var(--tra)" stroke="var(--line)"/>
+        <text x="130" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">11+</text>
+        <!-- K殻 2個 -->
+        <circle cx="100" cy="115" r="5.5" fill="var(--ch2)"/><circle cx="160" cy="115" r="5.5" fill="var(--ch2)"/>
+        <!-- L殻 8個 -->
+        <circle cx="130" cy="57" r="5.5" fill="var(--ch2)"/><circle cx="171" cy="74" r="5.5" fill="var(--ch2)"/>
+        <circle cx="188" cy="115" r="5.5" fill="var(--ch2)"/><circle cx="171" cy="156" r="5.5" fill="var(--ch2)"/>
+        <circle cx="130" cy="173" r="5.5" fill="var(--ch2)"/><circle cx="89" cy="156" r="5.5" fill="var(--ch2)"/>
+        <circle cx="72" cy="115" r="5.5" fill="var(--ch2)"/><circle cx="89" cy="74" r="5.5" fill="var(--ch2)"/>
+        <!-- M殻 1個(強調) -->
+        <circle cx="130" cy="27" r="7" fill="var(--ch3)"/>
+        <text x="148" y="24" font-size="12" fill="var(--ch3)" font-weight="bold">価電子1個!</text>
+        <text x="130" y="222" font-size="13" text-anchor="middle" fill="var(--ink)">Na:K2 L8 M1 → 電子1個捨てて Na⁺ に</text>
+        <!-- 右:殻の定員 -->
+        <text x="330" y="55" font-size="14" fill="var(--ink)" font-weight="bold">殻の定員(2n²)</text>
+        <text x="330" y="85" font-size="13" fill="var(--ink)">K殻 … 2個</text>
+        <text x="330" y="112" font-size="13" fill="var(--ink)">L殻 … 8個</text>
+        <text x="330" y="139" font-size="13" fill="var(--ink)">M殻 … 18個</text>
+        <text x="330" y="175" font-size="12" fill="var(--ch2)" font-weight="bold">貴ガス(He,Ne,Ar)の配置=安定</text>
+        <text x="330" y="195" font-size="12" fill="var(--ink-soft)">みんな貴ガスの形になりたい→イオン化</text>
+      </svg>
+    </figure>
+    <ul>
+      <li>即答できるように:<span class="formula">Cl(17)=K2 L8 M7</span> / <span class="formula">Ar(18)=K2 L8 M8</span> / <span class="formula">Ca(20)=K2 L8 M8 N2</span></li>
+      <li><span class="kw">貴ガスの価電子は0</span>と数える(最外殻電子は2や8でも)</li>
+    </ul>
+    <div class="eg"><span class="eg-label">たとえると</span>電子殻は劇場の座席。最前列(K殻)は2席、2列目(L殻)は8席で、<b>前の列から順に埋まる</b>。外の世界(他の原子)と握手できるのは<b>一番外の列に座っている人=価電子</b>だけ。貴ガスは「満席で居心地最高」なので誰とも握手しない=反応しない。</div>
+  </div>
+
+  <div class="block c2">
+    <h3>4. イオンになりやすさ・大きさ</h3>
+    <ul>
+      <li><span class="kw c2t">イオン化エネルギー</span>(電子を<span class="kw">奪うのに必要</span>)…<span class="kw">小さい</span>ほど陽イオンになりやすい。Na など左下の金属で小、<span class="kw">最大はHe</span></li>
+      <li><span class="kw c2t">電子親和力</span>(電子を<span class="kw">もらうと放出</span>)…<span class="kw">大きい</span>ほど陰イオンになりやすい。ハロゲンで大</li>
+    </ul>
+    <div class="eg"><span class="eg-label">たとえると</span>Naは「ポケットに1個だけ余った電子が邪魔な人」→ 手放すのに力がいらない(イオン化エネルギー小)=すぐ陽イオンに。Clは「あと1席で満員のバスに乗りたい人」→ もらえたら大喜び(電子親和力大)=陰イオンに。</div>
+    <div class="point"><span class="p-label">大きさ比べ(頻出)</span>
+      ①同じ周期→右ほど小さい ②同じ族→下ほど大きい ③陽イオンは元の原子より小・陰イオンは大 ④<span class="kw">同じ電子配置なら原子番号大ほど小さい</span>:<span class="formula">O²⁻ &gt; F⁻ &gt; Na⁺ &gt; Mg²⁺ &gt; Al³⁺</span></div>
+  </div>
+
+  <div class="block c2">
+    <h3>5. 周期表の地図を頭に入れる</h3>
+    <div class="ptwrap">
+      <div class="ptable">
+        <div class="pt">H</div><div class="pt nob" style="grid-column:18">He</div>
+        <div class="pt alk">Li</div><div class="pt alke">Be</div><div class="pt" style="grid-column:13">B</div><div class="pt">C</div><div class="pt">N</div><div class="pt">O</div><div class="pt hal">F</div><div class="pt nob">Ne</div>
+        <div class="pt alk">Na</div><div class="pt alke">Mg</div><div class="pt" style="grid-column:13">Al</div><div class="pt">Si</div><div class="pt">P</div><div class="pt">S</div><div class="pt hal">Cl</div><div class="pt nob">Ar</div>
+        <div class="pt alk">K</div><div class="pt alke">Ca</div><div class="pt tra">Sc</div><div class="pt tra">Ti</div><div class="pt tra">V</div><div class="pt tra">Cr</div><div class="pt tra">Mn</div><div class="pt tra">Fe</div><div class="pt tra">Co</div><div class="pt tra">Ni</div><div class="pt tra">Cu</div><div class="pt tra">Zn</div><div class="pt">Ga</div><div class="pt">Ge</div><div class="pt">As</div><div class="pt">Se</div><div class="pt hal">Br</div><div class="pt nob">Kr</div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--alk)"></i>アルカリ金属(1族)</span>
+      <span><i style="background:var(--alke)"></i>アルカリ土類(2族)</span>
+      <span><i style="background:var(--tra)"></i>遷移元素(3〜12族・全部金属)</span>
+      <span><i style="background:var(--hal)"></i>ハロゲン(17族)</span>
+      <span><i style="background:var(--nob)"></i>貴ガス(18族)</span>
+    </div>
+    <ul>
+      <li>縦=<span class="kw">族</span>(価電子が同じ→性質が似る)、横=<span class="kw">周期</span></li>
+      <li><span class="kw">左下ほど陽イオンになりやすい</span>/<span class="kw">右上ほど陰性が強い</span>(貴ガス除く)</li>
+      <li>典型元素=1・2族と13〜18族。Hはアルカリ金属に<span class="kw">含めない</span></li>
+    </ul>
+    <div class="eg"><span class="eg-label">たとえると</span>周期表はクラスの座席表。<b>同じ縦の列(族)は同じ部活の仲間</b>で性格がそっくり(価電子が同じだから)。真ん中の遷移元素は「全員金属の運動部軍団」で、隣どうしも似ている。</div>
+  </div>
+</section>
+
+<!-- ═══ 第2章 小テスト ═══ -->
+<section id="test2">
+  <div class="test c2">
+    <div class="t-head">
+      <span class="t-badge">小テスト</span><span class="t-title">第2章 全14問 — 3秒以内に即答◎</span>
+      <div class="quiz-controls"><button type="button" data-open="test2">全部開く</button><button type="button" data-close="test2">閉じる</button></div>
+    </div>
+    <details class="q"><summary>原子番号と等しいのは?</summary><div class="a">陽子の数(=電子の数)</div></details>
+    <details class="q"><summary>質量数=?</summary><div class="a">陽子の数+中性子の数</div></details>
+    <details class="q"><summary>³⁵Cl の陽子・中性子・電子の数は?</summary><div class="a">陽子17・中性子18(35−17)・電子17</div></details>
+    <details class="q"><summary>同位体とは?</summary><div class="a">陽子数が同じで中性子数が異なる原子どうし。化学的性質はほぼ同じ</div></details>
+    <details class="q"><summary>¹⁴Cの半減期と用途は?</summary><div class="a">5730年。遺跡や木片の年代測定</div></details>
+    <details class="q"><summary>¹⁴Cが1/8になるのは何年後?</summary><div class="a">17190年後(1/8=(1/2)³ → 5730×3)</div></details>
+    <details class="q"><summary>K・L・M殻の定員は?</summary><div class="a">2・8・18個(2n²)</div></details>
+    <details class="q"><summary>Cl(17番)の電子配置は?</summary><div class="a">K2 L8 M7(価電子7)</div></details>
+    <details class="q"><summary>Ca²⁺と同じ電子配置の貴ガスは?</summary><div class="a">Ar(K2 L8 M8)</div></details>
+    <details class="q"><summary>貴ガスの価電子は何個と数える?</summary><div class="a">0個</div></details>
+    <details class="q"><summary>イオン化エネルギーが小さい原子は?</summary><div class="a">陽イオンになりやすい(最大はHe)</div></details>
+    <details class="q"><summary>電子親和力が大きい原子は?</summary><div class="a">陰イオンになりやすい(ハロゲンで大)</div></details>
+    <details class="q"><summary>O²⁻・F⁻・Na⁺・Mg²⁺ 大きい順は?</summary><div class="a">O²⁻>F⁻>Na⁺>Mg²⁺(同じ電子配置→原子番号大ほど小)</div></details>
+    <details class="q"><summary>1族(H除く)・2族・17族・18族の名前は?</summary><div class="a">アルカリ金属・アルカリ土類金属・ハロゲン・貴ガス</div></details>
+  </div>
+</section>
+
+<!-- ═══ 第3章 ═══ -->
+<section id="ch3">
+  <div class="sec-head c3"><h2>第3章 粒子の結合</h2><span class="pages">p.28–43|読んだらすぐ下の小テストへ</span></div>
+
+  <div class="block c3">
+    <h3>1. イオン結合 — 電子を渡して、引き合う</h3>
+    <figure>
+      <svg viewBox="0 0 640 170" role="img" aria-label="ナトリウムと塩素のイオン結合">
+        <circle cx="80" cy="80" r="34" fill="var(--alk)" stroke="var(--line)"/>
+        <text x="80" y="86" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="bold">Na</text>
+        <circle cx="80" cy="38" r="6" fill="var(--ch3)"/>
+        <path d="M92,32 C140,10 185,20 212,44" fill="none" stroke="var(--ch3)" stroke-width="2" stroke-dasharray="5 3"/>
+        <polygon points="212,44 200,40 206,32" fill="var(--ch3)"/>
+        <text x="150" y="14" font-size="12" fill="var(--ch3)" font-weight="bold">電子1個を渡す</text>
+        <circle cx="240" cy="80" r="38" fill="var(--hal)" stroke="var(--line)"/>
+        <text x="240" y="86" font-size="17" text-anchor="middle" fill="var(--ink)" font-weight="bold">Cl</text>
+        <text x="80" y="140" font-size="12" text-anchor="middle" fill="var(--ink-soft)">価電子1 → 捨てたい</text>
+        <text x="240" y="140" font-size="12" text-anchor="middle" fill="var(--ink-soft)">価電子7 → もらいたい</text>
+        <text x="330" y="86" font-size="22" fill="var(--ink)">→</text>
+        <circle cx="420" cy="80" r="27" fill="var(--alk)" stroke="var(--line)"/>
+        <text x="420" y="86" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="bold">Na⁺</text>
+        <circle cx="545" cy="80" r="40" fill="var(--hal)" stroke="var(--line)"/>
+        <text x="545" y="86" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="bold">Cl⁻</text>
+        <line x1="452" y1="80" x2="500" y2="80" stroke="var(--ch3)" stroke-width="2.5"/>
+        <text x="478" y="66" font-size="11" text-anchor="middle" fill="var(--ch3)" font-weight="bold">静電気力</text>
+        <text x="480" y="145" font-size="12" text-anchor="middle" fill="var(--ink)">引き合う=イオン結合(金属+非金属)</text>
+      </svg>
+    </figure>
+    <div class="eg"><span class="eg-label">たとえると</span>電子が1個余っている人(Na)が、1個足りない人(Cl)にあげる。あげた瞬間おたがい+と−になって、<b>磁石のようにくっつく</b>。組成式は「おつりの計算」:+3のAlと−2のSO₄なら、3×2=2×3 で釣り合うから2個と3個。</div>
+    <div class="point"><span class="p-label">組成式のルール</span>(+の価数×個数)=(−の価数×個数)で釣り合わせ、<span class="kw">陽イオンが先</span>。例:<span class="formula">Al³⁺ + SO₄²⁻ → Al₂(SO₄)₃</span></div>
+    <div class="twrap"><table>
+      <tr><th>暗記イオン</th><td class="formula">NH₄⁺ アンモニウム/OH⁻ 水酸化物/NO₃⁻ 硝酸/SO₄²⁻ 硫酸/CO₃²⁻ 炭酸/PO₄³⁻ リン酸/CH₃COO⁻ 酢酸</td></tr>
+    </table></div>
+    <ul><li>水に溶けてイオンに分かれる=<span class="kw">電離</span>。電離する物質=<span class="kw">電解質</span></li></ul>
+  </div>
+
+  <div class="block c3">
+    <h3>2. 共有結合と電子式 — この5つを書ければ勝ち</h3>
+    <figure>
+      <svg viewBox="0 0 690 155" role="img" aria-label="5つの分子の電子式">
+        <g fill="var(--ink)">
+        <!-- H2O -->
+        <text x="20" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">H</text>
+        <text x="65" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">O</text>
+        <text x="110" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">H</text>
+        <circle cx="42" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="42" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="88" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="88" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="59" cy="38" r="2.4"/><circle cx="71" cy="38" r="2.4"/>
+        <circle cx="59" cy="80" r="2.4"/><circle cx="71" cy="80" r="2.4"/>
+        <text x="65" y="118" font-size="13" text-anchor="middle">水 H₂O</text>
+        <text x="65" y="138" font-size="11" text-anchor="middle" fill="var(--ink-soft)">共有2・非共有2</text>
+        <!-- NH3 -->
+        <text x="160" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">H</text>
+        <text x="205" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">N</text>
+        <text x="250" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">H</text>
+        <text x="205" y="104" font-size="20" text-anchor="middle" font-family="Georgia,serif">H</text>
+        <circle cx="182" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="182" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="228" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="228" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="199" cy="80" r="2.4" fill="var(--ch3)"/><circle cx="211" cy="80" r="2.4" fill="var(--ch3)"/>
+        <circle cx="199" cy="38" r="2.4"/><circle cx="211" cy="38" r="2.4"/>
+        <text x="205" y="128" font-size="13" text-anchor="middle">ｱﾝﾓﾆｱ NH₃</text>
+        <text x="205" y="146" font-size="11" text-anchor="middle" fill="var(--ink-soft)">共有3・非共有1</text>
+        <!-- CH4 -->
+        <text x="345" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">C</text>
+        <text x="345" y="26" font-size="20" text-anchor="middle" font-family="Georgia,serif">H</text>
+        <text x="300" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">H</text>
+        <text x="390" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">H</text>
+        <text x="345" y="106" font-size="20" text-anchor="middle" font-family="Georgia,serif">H</text>
+        <circle cx="339" cy="38" r="2.4" fill="var(--ch3)"/><circle cx="351" cy="38" r="2.4" fill="var(--ch3)"/>
+        <circle cx="322" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="322" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="368" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="368" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="339" cy="80" r="2.4" fill="var(--ch3)"/><circle cx="351" cy="80" r="2.4" fill="var(--ch3)"/>
+        <text x="345" y="128" font-size="13" text-anchor="middle">ﾒﾀﾝ CH₄</text>
+        <text x="345" y="146" font-size="11" text-anchor="middle" fill="var(--ink-soft)">共有4・非共有0</text>
+        <!-- N2 -->
+        <text x="455" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">N</text>
+        <text x="515" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">N</text>
+        <circle cx="474" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="474" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="485" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="485" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="496" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="496" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="436" cy="54" r="2.4"/><circle cx="436" cy="64" r="2.4"/>
+        <circle cx="534" cy="54" r="2.4"/><circle cx="534" cy="64" r="2.4"/>
+        <text x="485" y="118" font-size="13" text-anchor="middle">窒素 N₂(三重結合)</text>
+        <text x="485" y="138" font-size="11" text-anchor="middle" fill="var(--ink-soft)">共有3・非共有2</text>
+        <!-- CO2 -->
+        <text x="575" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">O</text>
+        <text x="625" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">C</text>
+        <text x="675" y="66" font-size="20" text-anchor="middle" font-family="Georgia,serif">O</text>
+        <circle cx="594" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="594" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="605" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="605" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="645" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="645" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="656" cy="54" r="2.4" fill="var(--ch3)"/><circle cx="656" cy="64" r="2.4" fill="var(--ch3)"/>
+        <circle cx="569" cy="38" r="2.4"/><circle cx="581" cy="38" r="2.4"/>
+        <circle cx="569" cy="80" r="2.4"/><circle cx="581" cy="80" r="2.4"/>
+        <circle cx="669" cy="38" r="2.4"/><circle cx="681" cy="38" r="2.4"/>
+        <circle cx="669" cy="80" r="2.4"/><circle cx="681" cy="80" r="2.4"/>
+        <text x="625" y="118" font-size="13" text-anchor="middle">二酸化炭素 CO₂</text>
+        <text x="625" y="138" font-size="11" text-anchor="middle" fill="var(--ink-soft)">共有4・非共有4</text>
+        </g>
+      </svg>
+      <figcaption><span style="color:var(--ch3)">●●=共有電子対</span>/黒●●=非共有電子対</figcaption>
+    </figure>
+    <ul>
+      <li><span class="kw c3t">共有結合</span>=非金属どうしが不対電子を出し合い電子対を共有</li>
+      <li><span class="kw c3t">配位結合</span>=片方の非共有電子対をそのまま共有。<span class="formula">NH₄⁺</span>と<span class="formula">H₃O⁺</span>の2つが超頻出。<span class="kw">できた後は他の結合と区別できない</span></li>
+    </ul>
+    <div class="eg"><span class="eg-label">たとえると</span>共有結合は「1台のゲーム機を2人でお金を出し合って共同購入」する友情。配位結合は<b>片方が全額おごる</b>パターン。ただし買った後は誰が払ったか分からなくなる——だからH₃O⁺の3本の結合は全部同じ。</div>
+  </div>
+
+  <div class="block c3">
+    <h3>3. 分子の形と極性 — 形で極性が決まる</h3>
+    <div class="shape-cards">
+      <div class="shape">
+        <svg viewBox="0 0 120 90"><line x1="25" y1="45" x2="95" y2="45" stroke="var(--ink)" stroke-width="2"/>
+          <circle cx="20" cy="45" r="13" fill="var(--hal)" stroke="var(--line)"/><text x="20" y="49" font-size="11" text-anchor="middle" fill="var(--ink)">O</text>
+          <circle cx="60" cy="45" r="12" fill="var(--tra)" stroke="var(--line)"/><text x="60" y="49" font-size="11" text-anchor="middle" fill="var(--ink)">C</text>
+          <circle cx="100" cy="45" r="13" fill="var(--hal)" stroke="var(--line)"/><text x="100" y="49" font-size="11" text-anchor="middle" fill="var(--ink)">O</text>
+        </svg>
+        <div class="s-name">CO₂ 直線形</div><div class="s-pol pol-n">無極性(打ち消す)</div>
+      </div>
+      <div class="shape">
+        <svg viewBox="0 0 120 90"><line x1="60" y1="35" x2="32" y2="70" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="35" x2="88" y2="70" stroke="var(--ink)" stroke-width="2"/>
+          <circle cx="60" cy="33" r="13" fill="var(--hal)" stroke="var(--line)"/><text x="60" y="37" font-size="11" text-anchor="middle" fill="var(--ink)">O</text>
+          <circle cx="30" cy="72" r="10" fill="var(--alke)" stroke="var(--line)"/><text x="30" y="76" font-size="10" text-anchor="middle" fill="var(--ink)">H</text>
+          <circle cx="90" cy="72" r="10" fill="var(--alke)" stroke="var(--line)"/><text x="90" y="76" font-size="10" text-anchor="middle" fill="var(--ink)">H</text>
+        </svg>
+        <div class="s-name">H₂O 折れ線形</div><div class="s-pol pol-y">極性あり</div>
+      </div>
+      <div class="shape">
+        <svg viewBox="0 0 120 90"><line x1="60" y1="30" x2="28" y2="72" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="30" x2="60" y2="76" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="30" x2="92" y2="72" stroke="var(--ink)" stroke-width="2"/>
+          <circle cx="60" cy="28" r="13" fill="var(--nob)" stroke="var(--line)"/><text x="60" y="32" font-size="11" text-anchor="middle" fill="var(--ink)">N</text>
+          <circle cx="26" cy="74" r="10" fill="var(--alke)" stroke="var(--line)"/><text x="26" y="78" font-size="10" text-anchor="middle" fill="var(--ink)">H</text>
+          <circle cx="60" cy="78" r="10" fill="var(--alke)" stroke="var(--line)"/><text x="60" y="82" font-size="10" text-anchor="middle" fill="var(--ink)">H</text>
+          <circle cx="94" cy="74" r="10" fill="var(--alke)" stroke="var(--line)"/><text x="94" y="78" font-size="10" text-anchor="middle" fill="var(--ink)">H</text>
+        </svg>
+        <div class="s-name">NH₃ 三角錐形</div><div class="s-pol pol-y">極性あり</div>
+      </div>
+      <div class="shape">
+        <svg viewBox="0 0 120 90"><line x1="60" y1="48" x2="60" y2="12" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="48" x2="26" y2="76" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="48" x2="94" y2="76" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="48" x2="60" y2="82" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="60" cy="48" r="12" fill="var(--tra)" stroke="var(--line)"/><text x="60" y="52" font-size="11" text-anchor="middle" fill="var(--ink)">C</text>
+          <circle cx="60" cy="12" r="9" fill="var(--alke)" stroke="var(--line)"/><text x="60" y="16" font-size="9" text-anchor="middle" fill="var(--ink)">H</text>
+          <circle cx="24" cy="77" r="9" fill="var(--alke)" stroke="var(--line)"/><text x="24" y="81" font-size="9" text-anchor="middle" fill="var(--ink)">H</text>
+          <circle cx="96" cy="77" r="9" fill="var(--alke)" stroke="var(--line)"/><text x="96" y="81" font-size="9" text-anchor="middle" fill="var(--ink)">H</text>
+          <circle cx="60" cy="84" r="9" fill="var(--alke)" stroke="var(--line)"/><text x="60" y="88" font-size="9" text-anchor="middle" fill="var(--ink)">H</text>
+        </svg>
+        <div class="s-name">CH₄ 正四面体形</div><div class="s-pol pol-n">無極性(打ち消す)</div>
+      </div>
+    </div>
+    <ul>
+      <li><span class="kw c3t">電気陰性度</span>=電子を引きつける力。<span class="kw" style="color:var(--eneg)">F &gt; O &gt; Cl ≈ N</span>(周期表の右上ほど大・貴ガス除く)</li>
+      <li>結合に極性があっても、<span class="kw">形が対称なら打ち消されて無極性</span>(CO₂・CH₄・CCl₄・CF₄)</li>
+      <li>極性どうし・無極性どうしはよく混ざる(水×エタノール○、水×ヘキサン✕)</li>
+    </ul>
+    <div class="eg"><span class="eg-label">たとえると</span>極性は<b>電子の綱引き</b>。電気陰性度=綱を引く力で、横綱はF。CO₂は両側からまったく同じ力で引かれるので綱が動かない=無極性。H₂Oは「く」の字に曲がっているから力が片側に偏る=極性あり。</div>
+  </div>
+
+  <div class="block c3">
+    <h3>4. 分子間力と沸点 — 3段ロケット</h3>
+    <ul>
+      <li>①<span class="kw">分子量が大きい</span>ほど沸点高い(ファンデルワールス力↑)</li>
+      <li>②分子量が同程度なら<span class="kw">極性分子</span>のほうが高い</li>
+      <li>③<span class="kw c3t">水素結合</span>(H–<span class="kw">F</span>・H–<span class="kw">O</span>・H–<span class="kw">N</span>)があると<span class="kw">別格に高い</span>:H₂O・HF・NH₃</li>
+    </ul>
+    <div class="eg"><span class="eg-label">たとえると</span>沸騰=分子どうしの手を振りほどいてバラバラに飛ばすこと。ふつうの分子は<b>軽い指先タッチ</b>(ファンデルワールス力)だからすぐ離れるけど、水素結合は<b>のり付きの握手</b>。はがすのに大きなエネルギーが要る=沸点が別格に高い。</div>
+    <div class="point"><span class="p-label">強さの順</span>共有結合など化学結合 ≫ 水素結合 &gt; ファンデルワールス力</div>
+  </div>
+
+  <div class="block c3">
+    <h3>5. 金属結合 — 自由電子がぜんぶやる</h3>
+    <figure>
+      <svg viewBox="0 0 300 130" role="img" aria-label="金属結合のモデル">
+        <g>
+        <circle cx="55" cy="40" r="15" fill="var(--tra)" stroke="var(--line)"/><text x="55" y="45" font-size="12" text-anchor="middle" fill="var(--ink)">+</text>
+        <circle cx="115" cy="40" r="15" fill="var(--tra)" stroke="var(--line)"/><text x="115" y="45" font-size="12" text-anchor="middle" fill="var(--ink)">+</text>
+        <circle cx="175" cy="40" r="15" fill="var(--tra)" stroke="var(--line)"/><text x="175" y="45" font-size="12" text-anchor="middle" fill="var(--ink)">+</text>
+        <circle cx="235" cy="40" r="15" fill="var(--tra)" stroke="var(--line)"/><text x="235" y="45" font-size="12" text-anchor="middle" fill="var(--ink)">+</text>
+        <circle cx="85" cy="90" r="15" fill="var(--tra)" stroke="var(--line)"/><text x="85" y="95" font-size="12" text-anchor="middle" fill="var(--ink)">+</text>
+        <circle cx="145" cy="90" r="15" fill="var(--tra)" stroke="var(--line)"/><text x="145" y="95" font-size="12" text-anchor="middle" fill="var(--ink)">+</text>
+        <circle cx="205" cy="90" r="15" fill="var(--tra)" stroke="var(--line)"/><text x="205" y="95" font-size="12" text-anchor="middle" fill="var(--ink)">+</text>
+        <circle cx="85" cy="62" r="4" fill="var(--ch2)"/><circle cx="150" cy="22" r="4" fill="var(--ch2)"/>
+        <circle cx="205" cy="62" r="4" fill="var(--ch2)"/><circle cx="120" cy="108" r="4" fill="var(--ch2)"/>
+        <circle cx="255" cy="95" r="4" fill="var(--ch2)"/><circle cx="45" cy="100" r="4" fill="var(--ch2)"/>
+        <text x="150" y="124" font-size="11" text-anchor="middle" fill="var(--ch2)" font-weight="bold">●=自由電子(全体を動き回る)</text>
+        </g>
+      </svg>
+    </figure>
+    <ul>
+      <li>自由電子のおかげで:<span class="kw">電気・熱を通す/金属光沢/展性(箔)・延性(線)</span></li>
+      <li>合金:<span class="kw">ステンレス鋼</span>(Fe-Cr-Ni・さびない)/<span class="kw">ジュラルミン</span>(Al系・軽くて丈夫→航空機)/黄銅(Cu-Zn)/青銅(Cu-Sn)</li>
+    </ul>
+    <div class="eg"><span class="eg-label">たとえると</span>自由電子は+の原子たちの間を走り回る<b>接着剤係</b>。たたいて原子の列がズレても、すぐ糊付けし直すから割れずに伸びる(展性・延性)。一方イオン結晶は磁石の列:ズレた瞬間+と+が向かい合って反発し、<b>パキッと割れる=もろい</b>。</div>
+  </div>
+
+  <div class="block c3">
+    <h3>6. 結晶4種の比較 — この表を白紙に書けたら合格</h3>
+    <div class="twrap"><table>
+      <tr><th></th><th>イオン結晶</th><th>共有結合の結晶</th><th>金属結晶</th><th>分子結晶</th></tr>
+      <tr><th>結びつき</th><td>イオン結合</td><td>共有結合</td><td>金属結合</td><td><span class="kw">分子間力(弱い)</span></td></tr>
+      <tr><th>融点</th><td>高い</td><td><span class="kw">非常に高い</span></td><td>高いものが多い</td><td><span class="kw">低い</span>・昇華も</td></tr>
+      <tr><th>硬さ</th><td>硬いが<span class="kw">もろい</span></td><td>非常に硬い</td><td><span class="kw">展性・延性</span></td><td>やわらかい</td></tr>
+      <tr><th>電気</th><td>固体✕/水溶液・融解液○</td><td>✕(<span class="kw">黒鉛だけ○</span>)</td><td>○</td><td>✕</td></tr>
+      <tr><th>例</th><td class="formula">NaCl, CaCO₃</td><td class="formula">ダイヤ, 黒鉛, Si, SiO₂</td><td class="formula">Cu, Fe, Al</td><td class="formula">ドライアイス, I₂, ナフタレン</td></tr>
+    </table></div>
+    <ul>
+      <li><span class="kw">ダイヤモンド</span>:全部共有結合→超硬い・電気✕/<span class="kw">黒鉛</span>:層状+余った電子が動く→<span class="kw">やわらかく電気○</span></li>
+      <li>高分子:<span class="kw">付加重合</span>(二重結合が開く→ポリエチレン)/<span class="kw">縮合重合</span>(水がとれる→PET)</li>
+    </ul>
+    <div class="eg"><span class="eg-label">たとえると</span>ダイヤモンドは全員が四方でがっちり腕組みした<b>ジャングルジム</b>=超硬い。黒鉛は<b>ミルフィーユ</b>:層の中は頑丈でも層と層は軽く乗っているだけ→ペラッとはがれて鉛筆の芯になる。分子結晶は<b>弱いテープでとめた積み木</b>→崩れやすく、テープが外れてそのまま飛んでいくのが昇華(ドライアイス)。高分子は<b>電車ごっこ</b>:付加重合は手をつないで長い列、縮合重合は水をポイッと捨てながらつながる。</div>
+  </div>
+</section>
+
+<!-- ═══ 第3章 小テスト ═══ -->
+<section id="test3">
+  <div class="test c3">
+    <div class="t-head">
+      <span class="t-badge">小テスト</span><span class="t-title">第3章 全16問 — 3秒以内に即答◎</span>
+      <div class="quiz-controls"><button type="button" data-open="test3">全部開く</button><button type="button" data-close="test3">閉じる</button></div>
+    </div>
+    <details class="q"><summary>イオン結合は何の力による結合?</summary><div class="a">陽イオンと陰イオンの間の静電気力(クーロン力)</div></details>
+    <details class="q"><summary>Al³⁺とSO₄²⁻の組成式は?</summary><div class="a">Al₂(SO₄)₃(硫酸アルミニウム)</div></details>
+    <details class="q"><summary>NH₄⁺・OH⁻・NO₃⁻・CO₃²⁻の名前は?</summary><div class="a">アンモニウムイオン・水酸化物イオン・硝酸イオン・炭酸イオン</div></details>
+    <details class="q"><summary>水に溶けてイオンに分かれること・その物質を何という?</summary><div class="a">電離・電解質</div></details>
+    <details class="q"><summary>共有結合とは?</summary><div class="a">非金属の原子どうしが不対電子を出し合って電子対を共有する結合</div></details>
+    <details class="q"><summary>N₂の共有電子対・非共有電子対の数は?</summary><div class="a">共有3対(三重結合)・非共有2対</div></details>
+    <details class="q"><summary>CO₂の共有電子対・非共有電子対の数は?</summary><div class="a">共有4対・非共有4対</div></details>
+    <details class="q"><summary>配位結合とは?代表例2つ</summary><div class="a">片方の原子の非共有電子対を共有する結合。NH₄⁺とH₃O⁺</div></details>
+    <details class="q"><summary>電気陰性度が最大の元素は?傾向は?</summary><div class="a">F。周期表の右上ほど大きい(貴ガス除く)</div></details>
+    <details class="q"><summary>H₂O・NH₃・CH₄・CO₂の形は?</summary><div class="a">折れ線形・三角錐形・正四面体形・直線形</div></details>
+    <details class="q"><summary>CO₂が無極性の理由は?</summary><div class="a">結合には極性があるが、直線形なので打ち消し合うから</div></details>
+    <details class="q"><summary>水素結合をつくる3元素は?</summary><div class="a">F・O・N</div></details>
+    <details class="q"><summary>F₂とCl₂、沸点が高いのは?なぜ?</summary><div class="a">Cl₂。分子量が大きいほどファンデルワールス力が強いから</div></details>
+    <details class="q"><summary>金属の電気伝導・展性・延性のもとは?</summary><div class="a">自由電子</div></details>
+    <details class="q"><summary>黒鉛が電気を通す理由は?</summary><div class="a">価電子4個のうち3個で結合し、残り1個が層の中を自由に動くから</div></details>
+    <details class="q"><summary>ドライアイス・NaCl・ダイヤ・Feの結晶の種類は?</summary><div class="a">分子結晶・イオン結晶・共有結合の結晶・金属結晶</div></details>
+  </div>
+</section>
+
+<!-- ═══ ひっかけ ═══ -->
+<section id="trap">
+  <div class="sec-head gold"><h2>ひっかけ注意リスト</h2><span class="pages">試験に出た誤り文そのまま</span></div>
+  <ul class="trap">
+    <li>「ケイ素の単体は金属結晶」→ <span class="fix">共有結合の結晶</span>(半導体だけど金属じゃない)</li>
+    <li>「CF₄はFの電気陰性度が最大だから極性大」→ <span class="fix">正四面体で打ち消されて無極性</span></li>
+    <li>「NH₄⁺は正方形」→ <span class="fix">正四面体形</span></li>
+    <li>「NaClは結晶でも電気を通す」→ <span class="fix">固体は✕</span>。水溶液・融解液なら○</li>
+    <li>「自由電子は電気伝導と無関係」→ <span class="fix">自由電子こそが担い手</span></li>
+    <li>「共有結合する原子は必ず共有結合の結晶になる」→ <span class="fix">多くは分子(分子結晶)になる</span></li>
+    <li>「CO₂とSiO₂は同じ種類の結晶」→ <span class="fix">CO₂=分子結晶、SiO₂=共有結合の結晶</span></li>
+    <li>「H₃O⁺の配位結合のO–Hは他より長い」→ <span class="fix">3本とも完全に同じ</span></li>
+    <li>「沸点は分子量だけで決まる」→ <span class="fix">水素結合の影響が大</span>(16族の最高はH₂O)</li>
+  </ul>
+</section>
+
+<!-- ═══ 最終確認 ═══ -->
+<section id="final">
+  <div class="sec-head"><h2>月曜朝の最終確認</h2></div>
+  <div class="final"><ul>
+    <li>質量数=陽子+中性子、原子番号=陽子=電子 を即答</li>
+    <li>原子番号1〜20の電子配置とイオン式を書ける</li>
+    <li>イオン化エネルギー(→陽イオン)と電子親和力(→陰イオン)を混同しない</li>
+    <li>暗記イオン7つ(NH₄⁺ OH⁻ NO₃⁻ SO₄²⁻ CO₃²⁻ PO₄³⁻ CH₃COO⁻)</li>
+    <li>電子式5つ(H₂O・NH₃・CH₄・N₂・CO₂)を白紙に書ける</li>
+    <li>分子の形4つと極性の有無</li>
+    <li>結晶4種の比較表を白紙に再現</li>
+    <li>ひっかけ9項目を「なぜ誤りか」まで言える</li>
+  </ul></div>
+</section>
+
+<footer>リード系問題集 第2章(p.17–27)・第3章(p.28–43)準拠|チェック状態はこの端末に保存されます</footer>
+</main>
+
+<script>
+(function(){
+  var KEY='chem-guide-check';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  document.querySelectorAll('.day input[type=checkbox]').forEach(function(b){
+    if(saved[b.dataset.k]) b.checked=true;
+    b.addEventListener('change',function(){
+      saved[b.dataset.k]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+    });
+  });
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('#'+btn.dataset.open+' details.q').forEach(function(d){d.open=true});
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('#'+btn.dataset.close+' details.q').forEach(function(d){d.open=false});
+    });
+  });
+})();
+</script>
+</body>
+</html>
