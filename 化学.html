@@ -166,6 +166,22 @@ details.ex-sol[open] summary::before{content:"▼"}
 .ex-exp .note{background:var(--gold-bg); border-left:4px solid var(--gold); border-radius:0 6px 6px 0; padding:7px 12px; margin-top:10px; font-size:.86rem}
 .ex-fig{background:var(--paper); border:1px solid var(--line); border-radius:8px; margin:4px 16px 12px; padding:10px; text-align:center}
 .ex-fig svg{max-width:100%; height:auto}
+/* 暗記まとめ */
+.memo-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; align-items:start}
+.memo{background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); padding:12px 15px}
+.memo.wide{grid-column:1/-1}
+.memo h3{margin:0 0 8px; font-size:.96rem; border-bottom:2px solid var(--gold); padding-bottom:5px; color:var(--ink)}
+.memo ul{margin:5px 0; padding-left:18px; font-size:.88rem}
+.memo li{margin:4px 0}
+.memo p{font-size:.88rem; margin:5px 0}
+.memo .goro{background:var(--gold-bg); border-left:4px solid var(--gold); border-radius:0 6px 6px 0; padding:7px 11px; font-size:.86rem; margin:8px 0}
+.memo .goro b{color:var(--gold)}
+.memo table{font-size:.78rem; margin:6px 0}
+.memo table.compact th,.memo table.compact td{padding:3px 6px}
+.memo .row{font-family:Georgia,serif; font-size:.92rem; line-height:1.95; letter-spacing:.3px}
+.memo .val{display:inline-block; min-width:1.3em; text-align:center; font-weight:700; color:var(--ch2)}
+.charge{font-weight:700}
+.charge.pos{color:var(--ch2)} .charge.neg{color:var(--ch3)}
 .final{background:var(--card); border:2px solid var(--ink); border-radius:10px; padding:16px 20px}
 .final ul{margin:6px 0 0; padding-left:22px}
 .final li{margin:4px 0; font-size:.92rem}
@@ -196,6 +212,7 @@ footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:cent
   <a href="#test3">第3章 小テスト</a>
   <a href="#reidai">厳選例題</a>
   <a href="#zukai">図解問題</a>
+  <a href="#memo">暗記まとめ</a>
   <a href="#trap">ひっかけ注意</a>
   <a href="#final">最終確認</a>
 </nav>
@@ -816,7 +833,7 @@ footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:cent
           <circle cx="110" cy="110" r="52" fill="none" stroke="var(--ink-soft)"/>
           <circle cx="110" cy="110" r="80" fill="none" stroke="var(--ink-soft)"/>
           <circle cx="110" cy="110" r="15" fill="var(--tra)" stroke="var(--line)"/>
-          <text x="110" y="115" font-size="12" text-anchor="middle" fill="var(--ink)">12+</text>
+          <text x="110" y="116" font-size="14" text-anchor="middle" fill="var(--ink)">＋</text>
           <!-- K殻 2 -->
           <circle cx="85" cy="110" r="5.5" fill="var(--ch2)"/><circle cx="135" cy="110" r="5.5" fill="var(--ch2)"/>
           <!-- L殻 8 -->
@@ -988,7 +1005,7 @@ footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:cent
           <circle cx="40" cy="41" r="3.4"/><circle cx="40" cy="53" r="3.4"/>
           <circle cx="220" cy="41" r="3.4"/><circle cx="220" cy="53" r="3.4"/>
           </g>
-          <text x="130" y="88" font-size="10" text-anchor="middle" fill="var(--ch3)">赤=共有電子対(3対=三重結合)</text>
+          <text x="130" y="88" font-size="10" text-anchor="middle" fill="var(--ch3)">赤=共有電子対</text>
         </svg>
       </div>
       <details class="ex-sol"><summary>答えと解説を見る</summary>
@@ -1094,7 +1111,7 @@ footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:cent
             <circle cx="66" cy="75" r="4"/><circle cx="114" cy="75" r="4"/>
             <circle cx="90" cy="29" r="4"/><circle cx="90" cy="121" r="4"/><circle cx="44" cy="75" r="4"/><circle cx="136" cy="75" r="4"/>
           </g>
-          <text x="90" y="150" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="bold">¹²C</text>
+          <text x="90" y="150" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="bold">原子A</text>
           <!-- 右 14C -->
           <circle cx="270" cy="75" r="24" fill="none" stroke="var(--ink-soft)"/>
           <circle cx="270" cy="75" r="46" fill="none" stroke="var(--ink-soft)"/>
@@ -1105,12 +1122,12 @@ footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:cent
             <circle cx="246" cy="75" r="4"/><circle cx="294" cy="75" r="4"/>
             <circle cx="270" cy="29" r="4"/><circle cx="270" cy="121" r="4"/><circle cx="224" cy="75" r="4"/><circle cx="316" cy="75" r="4"/>
           </g>
-          <text x="270" y="150" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="bold">¹⁴C</text>
+          <text x="270" y="150" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="bold">原子B</text>
           <text x="180" y="164" font-size="9" text-anchor="middle" fill="var(--ink-soft)">p=陽子 / n=中性子 / ●=電子</text>
         </svg>
       </div>
       <details class="ex-sol"><summary>答えと解説を見る</summary>
-        <div class="ex-a"><span class="a-tag">答え</span>(1) 互いに同位体　(2) 左=12, 右=14　(3) ほぼ同じ</div>
+        <div class="ex-a"><span class="a-tag">答え</span>(1) 互いに同位体　(2) 原子A=12, 原子B=14　(3) ほぼ同じ</div>
         <div class="ex-exp"><span class="e-tag">解説</span>
           <ol>
             <li>2つとも陽子6個(=原子番号6の炭素)。中性子だけが6個と8個で異なる→<b>互いに同位体</b>。</li>
@@ -1181,7 +1198,7 @@ footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:cent
           <g font-size="11" text-anchor="middle" fill="var(--ink)">
             <text x="120" y="30">H</text><text x="55" y="124">H</text><text x="185" y="124">H</text><text x="120" y="162">H</text>
           </g>
-          <text x="150" y="60" font-size="10" fill="var(--ch3)" font-weight="bold">配位結合</text>
+          <text x="150" y="58" font-size="15" fill="var(--ch3)" font-weight="bold">？</text>
           <text x="205" y="66" font-size="15" fill="var(--ink)" font-weight="bold">＋</text>
         </svg>
       </div>
@@ -1213,7 +1230,7 @@ footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:cent
           <!-- 矢印 外向き(打ち消す) -->
           <line x1="83" y1="52" x2="64" y2="52" stroke="var(--ch3)" stroke-width="2"/><polygon points="58,52 68,48 68,56" fill="var(--ch3)"/>
           <line x1="97" y1="52" x2="116" y2="52" stroke="var(--ch3)" stroke-width="2"/><polygon points="122,52 112,48 112,56" fill="var(--ch3)"/>
-          <text x="90" y="112" font-size="10" text-anchor="middle" fill="var(--ink-soft)">直線形・左右で打ち消す</text>
+          <text x="90" y="112" font-size="10" text-anchor="middle" fill="var(--ink-soft)">直線形</text>
           <!-- B: H2O -->
           <text x="270" y="20" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="bold">B</text>
           <line x1="270" y1="48" x2="243" y2="88" stroke="var(--ink)" stroke-width="2"/>
@@ -1225,7 +1242,7 @@ footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:cent
           <line x1="248" y1="78" x2="262" y2="58" stroke="var(--ch3)" stroke-width="2"/><polygon points="266,52 256,56 262,62" fill="var(--ch3)"/>
           <line x1="292" y1="78" x2="278" y2="58" stroke="var(--ch3)" stroke-width="2"/><polygon points="274,52 284,56 278,62" fill="var(--ch3)"/>
           <line x1="270" y1="112" x2="270" y2="80" stroke="var(--ch2)" stroke-width="2.4"/><polygon points="270,72 264,86 276,86" fill="var(--ch2)"/>
-          <text x="270" y="132" font-size="10" text-anchor="middle" fill="var(--ch2)">合成=O側(極性)</text>
+          <text x="270" y="132" font-size="10" text-anchor="middle" fill="var(--ch2)">合成の向き</text>
         </svg>
       </div>
       <details class="ex-sol"><summary>答えと解説を見る</summary>
@@ -1239,6 +1256,137 @@ footer{margin-top:60px; font-size:.75rem; color:var(--ink-soft); text-align:cent
           <div class="note">同じ考え方で、CH₄やCCl₄(正四面体)も矢印が四方に均等で打ち消し→無極性。NH₃(三角錐)は打ち消されず極性。</div>
         </div>
       </details>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ 暗記まとめ ═══ -->
+<section id="memo">
+  <div class="sec-head gold"><h2>暗記まとめ(チートシート)</h2><span class="pages">試験前に丸暗記する項目だけを集約</span></div>
+  <div class="memo-grid">
+
+    <div class="memo wide">
+      <h3>① 原子番号 1〜20 の元素(順番ごと暗記)</h3>
+      <p class="row">H₁ He₂ Li₃ Be₄ B₅ C₆ N₇ O₈ F₉ Ne₁₀ Na₁₁ Mg₁₂ Al₁₃ Si₁₄ P₁₅ S₁₆ Cl₁₇ Ar₁₈ K₁₉ Ca₂₀</p>
+      <div class="goro"><b>語呂:</b> 「水兵リーベ 僕の船」= H He Li Be B C N O F Ne(1〜10)<br>「七曲がり シップス クラークか」= Na Mg Al Si P S Cl Ar K Ca(11〜20)</div>
+    </div>
+
+    <div class="memo wide">
+      <h3>② 電子配置(1〜20)</h3>
+      <div class="twrap"><table class="compact">
+        <tr><th>元素</th><th class="center">K</th><th class="center">L</th><th class="center">M</th><th class="center">N</th><th class="center">価電子</th></tr>
+        <tr><td>H</td><td class="center">1</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center">1</td></tr>
+        <tr><td>He</td><td class="center">2</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center">0</td></tr>
+        <tr><td>Li</td><td class="center">2</td><td class="center">1</td><td class="center"></td><td class="center"></td><td class="center">1</td></tr>
+        <tr><td>Be</td><td class="center">2</td><td class="center">2</td><td class="center"></td><td class="center"></td><td class="center">2</td></tr>
+        <tr><td>B</td><td class="center">2</td><td class="center">3</td><td class="center"></td><td class="center"></td><td class="center">3</td></tr>
+        <tr><td>C</td><td class="center">2</td><td class="center">4</td><td class="center"></td><td class="center"></td><td class="center">4</td></tr>
+        <tr><td>N</td><td class="center">2</td><td class="center">5</td><td class="center"></td><td class="center"></td><td class="center">5</td></tr>
+        <tr><td>O</td><td class="center">2</td><td class="center">6</td><td class="center"></td><td class="center"></td><td class="center">6</td></tr>
+        <tr><td>F</td><td class="center">2</td><td class="center">7</td><td class="center"></td><td class="center"></td><td class="center">7</td></tr>
+        <tr><td>Ne</td><td class="center">2</td><td class="center">8</td><td class="center"></td><td class="center"></td><td class="center">0</td></tr>
+        <tr><td>Na</td><td class="center">2</td><td class="center">8</td><td class="center">1</td><td class="center"></td><td class="center">1</td></tr>
+        <tr><td>Mg</td><td class="center">2</td><td class="center">8</td><td class="center">2</td><td class="center"></td><td class="center">2</td></tr>
+        <tr><td>Al</td><td class="center">2</td><td class="center">8</td><td class="center">3</td><td class="center"></td><td class="center">3</td></tr>
+        <tr><td>Si</td><td class="center">2</td><td class="center">8</td><td class="center">4</td><td class="center"></td><td class="center">4</td></tr>
+        <tr><td>P</td><td class="center">2</td><td class="center">8</td><td class="center">5</td><td class="center"></td><td class="center">5</td></tr>
+        <tr><td>S</td><td class="center">2</td><td class="center">8</td><td class="center">6</td><td class="center"></td><td class="center">6</td></tr>
+        <tr><td>Cl</td><td class="center">2</td><td class="center">8</td><td class="center">7</td><td class="center"></td><td class="center">7</td></tr>
+        <tr><td>Ar</td><td class="center">2</td><td class="center">8</td><td class="center">8</td><td class="center"></td><td class="center">0</td></tr>
+        <tr><td>K</td><td class="center">2</td><td class="center">8</td><td class="center">8</td><td class="center">1</td><td class="center">1</td></tr>
+        <tr><td>Ca</td><td class="center">2</td><td class="center">8</td><td class="center">8</td><td class="center">2</td><td class="center">2</td></tr>
+      </table></div>
+      <p><b>要注意:</b> K・Ca は M殻に8個入ったらN殻へ(M殻の残りは後回し)。貴ガス(He・Ne・Ar)の価電子は0。</p>
+    </div>
+
+    <div class="memo">
+      <h3>③ 覚えるイオン(価数別)</h3>
+      <p><span class="charge pos">陽イオン</span></p>
+      <ul>
+        <li>1価:<span class="formula">H⁺ Na⁺ K⁺ Ag⁺ NH₄⁺</span></li>
+        <li>2価:<span class="formula">Mg²⁺ Ca²⁺ Ba²⁺ Zn²⁺ Cu²⁺ Fe²⁺</span></li>
+        <li>3価:<span class="formula">Al³⁺ Fe³⁺</span></li>
+      </ul>
+      <p><span class="charge neg">陰イオン</span></p>
+      <ul>
+        <li>1価:<span class="formula">Cl⁻ OH⁻ NO₃⁻ CH₃COO⁻</span></li>
+        <li>2価:<span class="formula">O²⁻ S²⁻ SO₄²⁻ CO₃²⁻</span></li>
+        <li>3価:<span class="formula">PO₄³⁻</span></li>
+      </ul>
+    </div>
+
+    <div class="memo">
+      <h3>④ 多原子イオンの名前</h3>
+      <ul>
+        <li><span class="formula">NH₄⁺</span> … アンモニウムイオン</li>
+        <li><span class="formula">OH⁻</span> … 水酸化物イオン</li>
+        <li><span class="formula">NO₃⁻</span> … 硝酸イオン</li>
+        <li><span class="formula">SO₄²⁻</span> … 硫酸イオン</li>
+        <li><span class="formula">CO₃²⁻</span> … 炭酸イオン</li>
+        <li><span class="formula">PO₄³⁻</span> … リン酸イオン</li>
+        <li><span class="formula">CH₃COO⁻</span> … 酢酸イオン</li>
+      </ul>
+    </div>
+
+    <div class="memo">
+      <h3>⑤ 分子の形と極性</h3>
+      <div class="twrap"><table class="compact">
+        <tr><th>分子</th><th>形</th><th class="center">極性</th></tr>
+        <tr><td class="formula">CO₂</td><td>直線形</td><td class="center">無</td></tr>
+        <tr><td class="formula">H₂O</td><td>折れ線形</td><td class="center">有</td></tr>
+        <tr><td class="formula">NH₃</td><td>三角錐形</td><td class="center">有</td></tr>
+        <tr><td class="formula">CH₄</td><td>正四面体形</td><td class="center">無</td></tr>
+        <tr><td class="formula">HCl</td><td>直線形</td><td class="center">有</td></tr>
+      </table></div>
+      <p>電気陰性度:<span class="kw">F &gt; O &gt; N ≈ Cl &gt; C &gt; H</span>(F最大・貴ガス除く)</p>
+    </div>
+
+    <div class="memo">
+      <h3>⑥ 電子式の対の数</h3>
+      <div class="twrap"><table class="compact">
+        <tr><th>分子</th><th class="center">共有</th><th class="center">非共有</th><th class="center">結合</th></tr>
+        <tr><td class="formula">H₂O</td><td class="center">2</td><td class="center">2</td><td class="center">単</td></tr>
+        <tr><td class="formula">NH₃</td><td class="center">3</td><td class="center">1</td><td class="center">単</td></tr>
+        <tr><td class="formula">CH₄</td><td class="center">4</td><td class="center">0</td><td class="center">単</td></tr>
+        <tr><td class="formula">CO₂</td><td class="center">4</td><td class="center">4</td><td class="center">二重</td></tr>
+        <tr><td class="formula">N₂</td><td class="center">3</td><td class="center">2</td><td class="center">三重</td></tr>
+      </table></div>
+    </div>
+
+    <div class="memo">
+      <h3>⑦ 結晶4種(1行まとめ)</h3>
+      <ul>
+        <li><b>イオン結晶</b>:硬いがもろい／固体×・水溶液○(NaCl)</li>
+        <li><b>共有結合の結晶</b>:非常に硬い・融点最高(ダイヤ・SiO₂)</li>
+        <li><b>金属結晶</b>:展性延性・電気○(Cu・Fe)</li>
+        <li><b>分子結晶</b>:やわらかい・低融点・昇華(CO₂・I₂)</li>
+      </ul>
+      <p>黒鉛は共有結合の結晶で<b>例外的に電気○</b>。</p>
+    </div>
+
+    <div class="memo">
+      <h3>⑧ 合金・同素体</h3>
+      <p><b>合金</b></p>
+      <ul>
+        <li>ステンレス鋼 … <span class="formula">Fe-Cr-Ni</span>(さびない)</li>
+        <li>ジュラルミン … <span class="formula">Al-Cu-Mg-Mn</span>(軽い・航空機)</li>
+        <li>黄銅(真ちゅう) … <span class="formula">Cu-Zn</span></li>
+        <li>青銅 … <span class="formula">Cu-Sn</span></li>
+      </ul>
+      <p><b>同素体をもつ元素</b> = <span class="kw">S・C・O・P</span>(スコップ)</p>
+      <div class="goro"><b>語呂:</b> 「<b>スコップ</b>」= <b>S</b>(硫黄)・<b>C</b>(炭素)・<b>O</b>(酸素)・<b>P</b>(リン)</div>
+    </div>
+
+    <div class="memo">
+      <h3>⑨ 数値・公式で覚えるもの</h3>
+      <ul>
+        <li>各殻の定員(2n²):K=2, L=8, M=18, N=32</li>
+        <li>半減期:残り <span class="formula">(1/2)ⁿ</span> → 半減期 n回分</li>
+        <li>¹⁴Cの半減期 = 5730年</li>
+        <li>電子の質量 = 陽子の約 <span class="formula">1/1840</span></li>
+        <li>結合の強さ:化学結合 ≫ 水素結合 &gt; ファンデルワールス力</li>
+      </ul>
     </div>
 
   </div>
